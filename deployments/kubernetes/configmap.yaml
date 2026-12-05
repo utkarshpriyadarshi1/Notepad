@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: notepad-config
+  labels:
+    app: notepad
+data:
+  NODE_ENV: "production"
+  DEPLOYMENT_MODE: "kubernetes"
+  PORT: "3000"
+  HOST: "0.0.0.0"
+  NOTEPAD_DATA_DIR: "/data"
+  NOTEPAD_TIER: "pro"
+  BACKEND_ONLY: "false"

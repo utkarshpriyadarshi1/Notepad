@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "buildCommand": "cd frontend && npm ci && npm run build",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "deployments/serverless/handler.js": {
+      "includeFiles": "{app.config.json,tiers.config.json,backend/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/welcome", "destination": "/deployments/serverless/handler.js" },
+    { "source": "/backend", "destination": "/deployments/serverless/handler.js" },
+    { "source": "/health", "destination": "/deployments/serverless/handler.js" },
+    { "source": "/ready", "destination": "/deployments/serverless/handler.js" },
+    { "source": "/metrics", "destination": "/deployments/serverless/handler.js" },
+    { "source": "/api/(.*)", "destination": "/deployments/serverless/handler.js" }
+  ]
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSqliteData } from './hooks/useSqliteData';
 import { useDesktopServices } from './hooks/useDesktopServices';
+import { fetchActiveTier, readStoredTierId, updateActiveTier } from './services/tierService';
 import MainNotepadView from './components/MainNotepadView';
 import StickyNoteView from './components/StickyNoteView';
 
@@ -87,8 +88,22 @@ export default function App() {
 
     // 2. Hardware Bounds Tracking & Backup Handling File Hooks
     const {
-        settingsOpen, setSettingsOpen, triggerJsonExport, triggerJsonImport, ipcRenderer
+        settingsOpen, setSettingsOpen, settingsTab, setSettingsTab, openSettingsTab,
+        triggerJsonExport, triggerJsonImport, ipcRenderer
     } = useDesktopServices(db, saveToLocalStorage, refreshUiData, windowId);
+
+    const [activeTierId, setActiveTierId] = useState(() => readStoredTierId());
+
+    useEffect(() => {
+        fetchActiveTier(ipcRenderer).then(tierId => {
+            if (tierId) setActiveTierId(tierId);
+        });
+    }, [ipcRenderer]);
+
+    const handleSelectTier = async (tierId) => {
+        const tier = await updateActiveTier(tierId, ipcRenderer);
+        setActiveTierId(tier.id);
+    };
 
     if (!dbReady) {
         return (
@@ -137,6 +152,11 @@ export default function App() {
                 
                 settingsOpen={settingsOpen}
                 setSettingsOpen={setSettingsOpen}
+                settingsTab={settingsTab}
+                setSettingsTab={setSettingsTab}
+                openSettingsTab={openSettingsTab}
+                activeTierId={activeTierId}
+                onSelectTier={handleSelectTier}
                 resetDatabase={resetDatabase}
                 triggerJsonExport={triggerJsonExport}
                 triggerJsonImport={triggerJsonImport}
@@ -208,6 +228,11 @@ export default function App() {
             
             settingsOpen={settingsOpen}
             setSettingsOpen={setSettingsOpen}
+            settingsTab={settingsTab}
+            setSettingsTab={setSettingsTab}
+            openSettingsTab={openSettingsTab}
+            activeTierId={activeTierId}
+            onSelectTier={handleSelectTier}
             resetDatabase={resetDatabase}
             triggerJsonExport={triggerJsonExport}
             triggerJsonImport={triggerJsonImport}

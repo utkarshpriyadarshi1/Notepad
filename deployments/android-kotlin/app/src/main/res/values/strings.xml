@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Notepad</string>
+    <string name="welcome_title">Welcome to Notepad Android</string>
+    <string name="welcome_subtitle">Offline Kotlin + SQLite editor with Freemium, Basic, Pro &amp; Max tiers and live health metrics.</string>
+</resources>

@@ -2,12 +2,30 @@
 import initSqlJs from 'sql.js';
 
 const LATEST_SCHEMA_VERSION = 14;
+const WEB_DB_STORAGE_KEY = 'notepad_web_sqlite_db';
+
+function loadWebDatabaseBuffer() {
+    try {
+        const b64 = localStorage.getItem(WEB_DB_STORAGE_KEY);
+        if (!b64) return null;
+        const binStr = atob(b64);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) {
+            bytes[i] = binStr.charCodeAt(i);
+        }
+        return bytes;
+    } catch {
+        return null;
+    }
+}
 
 export async function initializeLocalDatabase(ipcRenderer, defaultName, currentWindowId = 'main_notepad') {
     try {
         const SQL = await initSqlJs({ locateFile: () => `./sql-wasm.wasm` });
         let activeDb;
-        const diskFileBuffer = ipcRenderer ? await ipcRenderer.invoke('load-db-file') : null;
+        const diskFileBuffer = ipcRenderer
+            ? await ipcRenderer.invoke('load-db-file')
+            : loadWebDatabaseBuffer();
 
         if (diskFileBuffer) {
             activeDb = new SQL.Database(diskFileBuffer);
@@ -333,11 +351,19 @@ function executeDatabaseUpgrades(db, defaultName, currentWindowId) {
 }
 
 export async function persistDatabaseToDisk(ipcRenderer, targetDb) {
-    if (!targetDb || !ipcRenderer) return;
+    if (!targetDb) return;
     try {
         const rawUint8Array = targetDb.export();
-        await ipcRenderer.invoke('save-db-file', rawUint8Array);
-        ipcRenderer.send('broadcast-db-update');
+        if (ipcRenderer) {
+            await ipcRenderer.invoke('save-db-file', rawUint8Array);
+            ipcRenderer.send('broadcast-db-update');
+        } else {
+            let binStr = '';
+            for (let i = 0; i < rawUint8Array.length; i++) {
+                binStr += String.fromCharCode(rawUint8Array[i]);
+            }
+            localStorage.setItem(WEB_DB_STORAGE_KEY, btoa(binStr));
+        }
     } catch (err) {
         console.error("Failed writing binary buffer array back to data file:", err);
     }

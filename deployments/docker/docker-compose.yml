@@ -1,0 +1,28 @@
+services:
+  notepad:
+    build:
+      context: ../..
+      dockerfile: deployments/docker/Dockerfile
+    image: notepad-app:1.0.4
+    container_name: notepad-app
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      DEPLOYMENT_MODE: docker
+      PORT: 3000
+      NOTEPAD_DATA_DIR: /data
+      NOTEPAD_TIER: freemium
+      BACKEND_ONLY: "false"
+    volumes:
+      - notepad_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  notepad_data:

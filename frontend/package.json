@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "concurrently \"vite\" \"wait-on -t 5000 http://127.0.0.1:5173 && cross-env NODE_ENV=development electron ../backend/main.js\"",
     "build": "vite build",
-    "package": "npm run build && electron-builder"
+    "package": "npm run build && electron-builder",
+    "start:server": "node ../backend/server.js"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.2.0",
@@ -47,6 +48,10 @@
         "from": "../app.config.json",
         "to": "app.config.json"
       },
+      {
+        "from": "../tiers.config.json",
+        "to": "tiers.config.json"
+      },
       "public/sql-wasm.wasm"
     ],
     "extraResources": [
@@ -74,8 +79,16 @@
     },
     "mac": {
       "target": "dmg",
-      "icon": "../backend/assets/taskbar-icon.png",
+      "icon": "../backend/assets/app-logo.png",
       "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "../backend/assets/app-logo.png",
+      "category": "Utility"
     }
   }
 }

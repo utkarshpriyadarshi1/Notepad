@@ -7,6 +7,8 @@ const config = require('../app.config.json');
 const {setupFilesystemHandlers} = require('./fsControllers');
 const {setupServiceHandlers, getWorkerStatus, toggleBackgroundWorker} = require('./serviceController');
 const {writeLog, setupLoggerIPC} = require('./logger'); // 👈 Import Logging system
+const {setupHealthHandlers} = require('./healthController');
+const {setupTierHandlers} = require('./tiersController');
 
 // Helper to resolve icon asset paths correctly in both development and production
 function getAssetPath(configPath) {
@@ -114,6 +116,8 @@ app.whenReady().then(() => {
     setupLoggerIPC(ipcMain, app); // 👈 Connect log channels
     setupFilesystemHandlers(ipcMain, app);
     setupServiceHandlers(ipcMain);
+    setupHealthHandlers(ipcMain, app, session, BrowserWindow, () => activeWorkspacePath || getInitialWorkspacePath());
+    setupTierHandlers(ipcMain, app);
 
     ipcMain.handle('get-window-id', (event) => {
         const w = BrowserWindow.fromWebContents(event.sender);

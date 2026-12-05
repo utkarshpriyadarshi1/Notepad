@@ -67,6 +67,10 @@ export default function StickyNoteView({
     // Settings panel
     settingsOpen,
     setSettingsOpen,
+    settingsTab,
+    setSettingsTab,
+    activeTierId = 'freemium',
+    onSelectTier,
     resetDatabase,
     triggerJsonExport,
     triggerJsonImport,
@@ -332,6 +336,10 @@ export default function StickyNoteView({
                     <SettingsPanel
                         isOpen={settingsOpen}
                         onClose={() => setSettingsOpen(false)}
+                        activeTab={settingsTab}
+                        setActiveTab={setSettingsTab}
+                        activeTierId={activeTierId}
+                        onSelectTier={onSelectTier}
                         appName="Notepad Floating Widget"
                         onResetDatabase={resetDatabase}
                         onExport={triggerJsonExport}

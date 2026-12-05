@@ -1,0 +1,27 @@
+[build]
+  command = "cd frontend && npm ci && npm run build"
+  publish = "frontend/dist"
+  functions = "deployments/serverless"
+
+[functions]
+  included_files = ["app.config.json", "tiers.config.json", "backend/**"]
+
+[[redirects]]
+  from = "/welcome"
+  to = "/.netlify/functions/handler"
+  status = 200
+
+[[redirects]]
+  from = "/health"
+  to = "/.netlify/functions/handler"
+  status = 200
+
+[[redirects]]
+  from = "/metrics"
+  to = "/.netlify/functions/handler"
+  status = 200
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/handler"
+  status = 200

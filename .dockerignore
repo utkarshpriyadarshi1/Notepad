@@ -1,0 +1,16 @@
+**/node_modules/
+.git/
+frontend/dist/
+frontend/release/
+deployments/desktop-win32/build/
+deployments/android-kotlin/.gradle/
+deployments/android-kotlin/**/build/
+*.log
+*.db
+*.exe
+*.dmg
+*.AppImage
+*.apk
+*.aab
+.env
+.env.*

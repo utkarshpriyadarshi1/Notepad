@@ -1,3 +1,4 @@
 @echo off
-cd "%~dp0..\frontend"
-npm run dev
+echo [Notepad Dev] Launching Vite + Electron...
+cd /d "%~dp0..\frontend"
+call npm run dev

@@ -4,6 +4,8 @@ import PreferencesTab from './settings/PreferencesTab';
 import DiagnosticsTab from './settings/DiagnosticsTab';
 import LogsTab from './settings/LogsTab';
 import DataHubTab from './settings/DataHubTab';
+import HealthDashboardTab from './settings/HealthDashboardTab';
+import PricingTiersTab from './settings/PricingTiersTab';
 
 export default function SettingsPanel({
                                            isOpen,
@@ -34,9 +36,19 @@ export default function SettingsPanel({
                                            onToggleTask,
                                            onDeleteTask,
                                            onRenameTask,
-                                           onExportTask
+                                           onExportTask,
+
+                                           // Controlled Tab & Pricing Tiers
+                                           activeTab: controlledActiveTab,
+                                           setActiveTab: controlledSetActiveTab,
+                                           activeTierId = 'freemium',
+                                           onSelectTier,
+                                           allWidgets = [],
+                                           allFolders = []
                                        }) {
-    const [activeTab, setActiveTab] = useState("config");
+    const [internalTab, setInternalTab] = useState("config");
+    const activeTab = controlledActiveTab || internalTab;
+    const setActiveTab = controlledSetActiveTab || setInternalTab;
     const [allTasks, setAllTasks] = useState([]);
 
     useEffect(() => {
@@ -77,6 +89,14 @@ export default function SettingsPanel({
                         onUpdateEditorPrefs={onUpdateEditorPrefs}
                     />
                 );
+            case "health":
+                return (
+                    <HealthDashboardTab
+                        db={db}
+                        ipcRenderer={ipcRenderer}
+                        serviceStatus={serviceStatus}
+                    />
+                );
             case "diagnostics":
                 return (
                     <DiagnosticsTab
@@ -98,6 +118,15 @@ export default function SettingsPanel({
                         onDeleteTask={onDeleteTask}
                         onRenameTask={onRenameTask}
                         onExportTask={onExportTask}
+                    />
+                );
+            case "tiers":
+                return (
+                    <PricingTiersTab
+                        activeTierId={activeTierId}
+                        onSelectTier={onSelectTier}
+                        noteCount={allWidgets.length}
+                        folderCount={allFolders.length}
                     />
                 );
             default:

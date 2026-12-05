@@ -1,0 +1,156 @@
+{
+  "currency": "USD",
+  "currencySymbol": "$",
+  "defaultTier": "freemium",
+  "tiers": [
+    {
+      "id": "freemium",
+      "name": "Freemium",
+      "tagline": "Essential offline notes & checklists for personal use",
+      "badge": "Free Forever",
+      "accent": "slate",
+      "monthlyPrice": 0,
+      "annualPrice": 0,
+      "limits": {
+        "maxFolders": 3,
+        "maxNotes": 25,
+        "maxVcsSnapshotsPerNote": 5,
+        "maxPinnedWidgets": 1,
+        "maxWorkspaces": 1
+      },
+      "entitlements": {
+        "syntaxHighlighting": true,
+        "markdownPreview": true,
+        "codeFormatters": false,
+        "sqlRunner": false,
+        "vcsDiffViewer": false,
+        "multiCursor": false,
+        "localFileAutoSync": false,
+        "customEditorThemes": false,
+        "healthDashboard": true,
+        "prometheusMetrics": false,
+        "cloudSyncApi": false,
+        "prioritySupport": false
+      },
+      "features": [
+        "Offline SQLite local storage",
+        "Up to 3 notebooks & 25 notes",
+        "Syntax highlighting & Markdown preview",
+        "Basic application health status",
+        "JSON backup export & import"
+      ]
+    },
+    {
+      "id": "basic",
+      "name": "Basic",
+      "tagline": "Enhanced productivity for daily coding & journaling",
+      "badge": "Starter",
+      "accent": "sky",
+      "monthlyPrice": 4,
+      "annualPrice": 39,
+      "limits": {
+        "maxFolders": 20,
+        "maxNotes": 250,
+        "maxVcsSnapshotsPerNote": 15,
+        "maxPinnedWidgets": 5,
+        "maxWorkspaces": 2
+      },
+      "entitlements": {
+        "syntaxHighlighting": true,
+        "markdownPreview": true,
+        "codeFormatters": true,
+        "sqlRunner": false,
+        "vcsDiffViewer": false,
+        "multiCursor": false,
+        "localFileAutoSync": true,
+        "customEditorThemes": true,
+        "healthDashboard": true,
+        "prometheusMetrics": false,
+        "cloudSyncApi": false,
+        "prioritySupport": false
+      },
+      "features": [
+        "Up to 20 notebooks & 250 notes",
+        "Code auto-formatters (JSON, SQL, YAML, Java, React)",
+        "Custom syntax themes (Monokai, Dracula, GitHub Dark)",
+        "Local file auto-sync & 5 pinned sticky widgets",
+        "15 VCS auto-version snapshots per note"
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "tagline": "Full power-user IDE suite with VCS diff & SQL runner",
+      "badge": "Most Popular",
+      "accent": "indigo",
+      "highlighted": true,
+      "monthlyPrice": 12,
+      "annualPrice": 119,
+      "limits": {
+        "maxFolders": -1,
+        "maxNotes": -1,
+        "maxVcsSnapshotsPerNote": 30,
+        "maxPinnedWidgets": -1,
+        "maxWorkspaces": 10
+      },
+      "entitlements": {
+        "syntaxHighlighting": true,
+        "markdownPreview": true,
+        "codeFormatters": true,
+        "sqlRunner": true,
+        "vcsDiffViewer": true,
+        "multiCursor": true,
+        "localFileAutoSync": true,
+        "customEditorThemes": true,
+        "healthDashboard": true,
+        "prometheusMetrics": true,
+        "cloudSyncApi": true,
+        "prioritySupport": true
+      },
+      "features": [
+        "Unlimited notebooks, notes & sticky widgets",
+        "Built-in SQL query runner & tabular inspector",
+        "Side-by-side VCS diff viewer & 30 snapshots/note",
+        "Multi-cursor editing & up to 10 workspaces",
+        "Full Health Metrics Dashboard & Cloud API sync"
+      ]
+    },
+    {
+      "id": "max",
+      "name": "Max",
+      "tagline": "Unlimited enterprise scale, telemetry & multi-target deployments",
+      "badge": "Max Scale",
+      "accent": "amber",
+      "monthlyPrice": 29,
+      "annualPrice": 289,
+      "limits": {
+        "maxFolders": -1,
+        "maxNotes": -1,
+        "maxVcsSnapshotsPerNote": -1,
+        "maxPinnedWidgets": -1,
+        "maxWorkspaces": -1
+      },
+      "entitlements": {
+        "syntaxHighlighting": true,
+        "markdownPreview": true,
+        "codeFormatters": true,
+        "sqlRunner": true,
+        "vcsDiffViewer": true,
+        "multiCursor": true,
+        "localFileAutoSync": true,
+        "customEditorThemes": true,
+        "healthDashboard": true,
+        "prometheusMetrics": true,
+        "cloudSyncApi": true,
+        "prioritySupport": true
+      },
+      "features": [
+        "Everything in Pro with unlimited workspaces & VCS",
+        "Prometheus /metrics telemetry & Kubernetes probes",
+        "Docker, Cloud Server & Serverless deployment kit",
+        "Native Desktop (Electron + Win32) & Android Kotlin builds",
+        "Dedicated 24/7 SLA & audit log retention"
+      ]
+    }
+  ]
+}

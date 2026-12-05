@@ -5,6 +5,12 @@ const ipcRenderer = electron ? electron.ipcRenderer : null;
 
 export function useDesktopServices(db, saveToLocalStorage, refreshUiData, windowId) {
     const [settingsOpen, setSettingsOpen] = useState(false);
+    const [settingsTab, setSettingsTab] = useState('config');
+
+    const openSettingsTab = (tab = 'config') => {
+        setSettingsTab(tab);
+        setSettingsOpen(true);
+    };
 
     // Bounds Listener Configuration Setup
     useEffect(() => {
@@ -75,5 +81,14 @@ export function useDesktopServices(db, saveToLocalStorage, refreshUiData, window
         if (event.target.files?.[0]) reader.readAsText(event.target.files[0]);
     };
 
-    return {settingsOpen, setSettingsOpen, triggerJsonExport, triggerJsonImport, ipcRenderer};
+    return {
+        settingsOpen,
+        setSettingsOpen,
+        settingsTab,
+        setSettingsTab,
+        openSettingsTab,
+        triggerJsonExport,
+        triggerJsonImport,
+        ipcRenderer
+    };
 }

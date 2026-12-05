@@ -1,2 +1,4 @@
 #!/usr/bin/env bash
-node "$(dirname "$0")/build.js"
+set -euo pipefail
+cd "$(dirname "$0")/../frontend"
+npm run package

@@ -38,9 +38,14 @@ import {
     faFileCode,
     faDatabase,
     faColumns,
-    faPlay
+    faPlay,
+    faHeartPulse,
+    faCrown,
+    faHouse
 } from '@fortawesome/free-solid-svg-icons';
 import { persistDatabaseToDisk } from '../hooks/sqlite/dbController';
+import { getTierById } from '../services/tierService';
+import WelcomePage from './WelcomePage';
 import GenericEditorWorkspace from './GenericEditorWorkspace';
 import TaskForm from './TaskForm';
 import TaskList from './TaskList';
@@ -96,6 +101,11 @@ export default function MainNotepadView({
     // Settings props
     settingsOpen,
     setSettingsOpen,
+    settingsTab,
+    setSettingsTab,
+    openSettingsTab,
+    activeTierId = 'freemium',
+    onSelectTier,
     resetDatabase,
     triggerJsonExport,
     triggerJsonImport,
@@ -133,6 +143,8 @@ export default function MainNotepadView({
     const [sqlModalOpen, setSqlModalOpen] = useState(false);
     const [isOpenTabsMenuOpen, setIsOpenTabsMenuOpen] = useState(false);
     const [tabSearchQuery, setTabSearchQuery] = useState('');
+    const [showWelcome, setShowWelcome] = useState(false);
+    const activeTier = getTierById(activeTierId);
 
     // Unified sidebar states
     const [sidebarWidth, setSidebarWidth] = useState(260);
@@ -490,6 +502,23 @@ export default function MainNotepadView({
         if (newNoteUuid) {
             setSelectedNoteUuid(newNoteUuid);
             setActiveFolderUuid(folderUuid);
+            setShowWelcome(false);
+        }
+    };
+
+    const handleCreateFromTemplate = (tpl) => {
+        const targetFolder = activeFolderUuid || (allFolders[0]?.uuid || 'folder_1');
+        const baseName = tpl.label.replace(/\s+/g, '_');
+        let index = 1;
+        while (allNotes.some(n => n.title.toLowerCase() === `${baseName.toLowerCase()}_${index}.${tpl.ext}`)) {
+            index++;
+        }
+        const finalTitle = `${baseName}_${index}.${tpl.ext}`;
+        const newNoteUuid = onCreateNoteInFolder(targetFolder, finalTitle, tpl.content);
+        if (newNoteUuid) {
+            setSelectedNoteUuid(newNoteUuid);
+            setActiveFolderUuid(targetFolder);
+            setShowWelcome(false);
         }
     };
 
@@ -1968,8 +1997,44 @@ export default function MainNotepadView({
                     <span className={`text-[11px] font-bold tracking-wider uppercase ${isDarkMode ? 'text-slate-350' : 'text-slate-600'}`}>Notepad</span>
                 </div>
                 <div className="flex items-center gap-1.5 no-drag">
+                    <button
+                        onClick={() => setShowWelcome(prev => !prev)}
+                        className={`px-2 h-6 rounded flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                            showWelcome || !selectedNote
+                                ? 'bg-indigo-600 text-white'
+                                : (isDarkMode ? 'hover:bg-white/10 text-slate-300' : 'hover:bg-black/5 text-slate-600')
+                        }`}
+                        title="Toggle Welcome Page"
+                    >
+                        <FontAwesomeIcon icon={faHouse} className="text-[9px]" />
+                        <span className="hidden sm:inline">Welcome</span>
+                    </button>
+                    <button
+                        onClick={() => openSettingsTab ? openSettingsTab('tiers') : setSettingsOpen(true)}
+                        className={`px-2 h-6 rounded flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-wider border transition-colors cursor-pointer ${
+                            isDarkMode
+                                ? 'bg-amber-500/10 border-amber-500/30 text-amber-300 hover:bg-amber-500/20'
+                                : 'bg-amber-500/10 border-amber-500/25 text-amber-700 hover:bg-amber-500/20'
+                        }`}
+                        title="Manage Pricing Tier (Freemium, Basic, Pro, Max)"
+                    >
+                        <FontAwesomeIcon icon={faCrown} className="text-[9px]" />
+                        <span>{activeTier.name}</span>
+                    </button>
+                    <button
+                        onClick={() => openSettingsTab ? openSettingsTab('health') : setSettingsOpen(true)}
+                        className={`px-2 h-6 rounded flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                            isDarkMode
+                                ? 'bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20'
+                                : 'bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20'
+                        }`}
+                        title="Application Health Metrics & Dashboard"
+                    >
+                        <FontAwesomeIcon icon={faHeartPulse} className="text-[9px]" />
+                        <span className="hidden sm:inline">Health</span>
+                    </button>
                     <button 
-                        onClick={() => setSettingsOpen(true)}
+                        onClick={() => openSettingsTab ? openSettingsTab('config') : setSettingsOpen(true)}
                         className={`w-6 h-6 ${isDarkMode ? 'hover:bg-white/10 text-slate-400 hover:text-white' : 'hover:bg-black/5 text-slate-500 hover:text-slate-800'} rounded flex items-center justify-center transition-colors cursor-pointer`}
                         title="Preferences"
                     >
@@ -2345,7 +2410,7 @@ export default function MainNotepadView({
                                                                     e.dataTransfer.setData('text/plain', n.uuid);
                                                                     e.dataTransfer.effectAllowed = 'move';
                                                                 }}
-                                                                onClick={() => setSelectedNoteUuid(n.uuid)}
+                                                                onClick={() => { setSelectedNoteUuid(n.uuid); setShowWelcome(false); }}
                                                                 className={`group/note flex items-center justify-between py-1 px-2 rounded-md cursor-pointer transition-all border explorer-item-hover ${getNoteClasses(n, isNoteSelected)}`}
                                                             >
                                                                 <div className="flex items-center gap-1.5 min-w-0">
@@ -2581,7 +2646,7 @@ export default function MainNotepadView({
                                         <div
                                             key={uuid}
                                             id={`tab-${uuid}`}
-                                            onClick={() => setSelectedNoteUuid(uuid)}
+                                            onClick={() => { setSelectedNoteUuid(uuid); setShowWelcome(false); }}
                                             className={`group flex items-center gap-1 px-2 py-0.5 rounded-t-md border border-b-0 cursor-pointer transition-all duration-200 text-[9px] font-extrabold flex-shrink-0 ${getTabClasses(tabNote, isActive)}`}
                                             style={isActive ? { borderTopColor: borderColors[tabNote.theme] || '#f59e0b', borderTopWidth: '2px' } : {}}
                                         >
@@ -2683,6 +2748,7 @@ export default function MainNotepadView({
                                                                 key={uuid}
                                                                 onClick={() => {
                                                                     setSelectedNoteUuid(uuid);
+                                                                    setShowWelcome(false);
                                                                     setIsOpenTabsMenuOpen(false);
                                                                     setTabSearchQuery('');
                                                                 }}
@@ -2719,43 +2785,24 @@ export default function MainNotepadView({
                         </div>
                     )}
 
-                    {!selectedNote ? (
-                        <div className="flex-1 flex flex-col items-center justify-center text-center p-8 bg-slate-100/10 dark:bg-slate-900/10 backdrop-blur-md rounded-2xl border border-black/5 dark:border-white/5 shadow-inner select-none animate-in fade-in duration-300">
-                            <div className="max-w-md flex flex-col items-center gap-4">
-                                <div className="w-16 h-16 rounded-3xl bg-indigo-500/15 flex items-center justify-center text-indigo-500 dark:text-indigo-400 text-3xl shadow-md border border-indigo-500/25">
-                                    <FontAwesomeIcon icon={faFilePen} />
-                                </div>
-                                <h2 className="text-lg font-bold text-slate-800 dark:text-slate-100">Welcome to Notepad++ Alternative</h2>
-                                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                                    An offline, lightweight desktop editor for text and code formats. Get started by opening a file from the sidebar explorer, or create a new file or folder.
-                                </p>
-                                <div className="flex flex-wrap justify-center gap-2 pt-2">
-                                    <button
-                                         onClick={() => handleAutoCreateNote()}
-                                         className="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-[10px] font-bold shadow-md cursor-pointer transition-colors flex items-center gap-1.5"
-                                     >
-                                         <FontAwesomeIcon icon={faPlus} /> New File
-                                     </button>
-                                     <button
-                                         onClick={handleAutoCreateFolder}
-                                         className="px-3.5 py-2 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-black/10 dark:border-white/10 rounded-xl text-[10px] font-bold text-slate-700 dark:text-slate-200 shadow-sm cursor-pointer transition-colors flex items-center gap-1.5"
-                                     >
-                                         <FontAwesomeIcon icon={faFolder} /> New Notebook
-                                     </button>
-                                    <button
-                                        onClick={() => setIsHelpOpen(true)}
-                                        className="px-3.5 py-2 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-black/10 dark:border-white/10 rounded-xl text-[10px] font-bold text-slate-700 dark:text-slate-200 shadow-sm cursor-pointer transition-colors flex items-center gap-1.5"
-                                    >
-                                        <FontAwesomeIcon icon={faCircleQuestion} /> Help & Shortcuts
-                                    </button>
-                                </div>
-                                <div className="w-full border-t border-black/5 dark:border-white/5 my-2" />
-                                <div className="text-[9px] text-slate-400 dark:text-slate-550 font-semibold space-y-1">
-                                    <div>Press <kbd className="bg-black/5 dark:bg-white/5 px-1 py-0.5 rounded border border-black/10">Ctrl + F</kbd> in edit mode to search/replace</div>
-                                    <div>Drag and drop local files into the sidebar tree to import them</div>
-                                </div>
-                            </div>
-                        </div>
+                    {(!selectedNote || showWelcome) ? (
+                        <WelcomePage
+                            allNotes={allNotes}
+                            allFolders={allFolders}
+                            activeTierId={activeTierId}
+                            serviceStatus={serviceStatus}
+                            ipcRenderer={ipcRenderer}
+                            onCreateNote={() => handleAutoCreateNote()}
+                            onCreateFromTemplate={handleCreateFromTemplate}
+                            onCreateFolder={handleAutoCreateFolder}
+                            onSelectNote={(uuid) => {
+                                setSelectedNoteUuid(uuid);
+                                setShowWelcome(false);
+                            }}
+                            onOpenWorkspace={handleOpenWorkspaceFolder}
+                            onOpenHelp={() => setIsHelpOpen(true)}
+                            onOpenSettingsTab={(tab) => openSettingsTab ? openSettingsTab(tab) : setSettingsOpen(true)}
+                        />
                     ) : (
                         <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
                             
@@ -2862,6 +2909,10 @@ export default function MainNotepadView({
                 <SettingsPanel
                     isOpen={settingsOpen}
                     onClose={() => setSettingsOpen(false)}
+                    activeTab={settingsTab}
+                    setActiveTab={setSettingsTab}
+                    activeTierId={activeTierId}
+                    onSelectTier={onSelectTier}
                     appName="Notepad"
                     onResetDatabase={resetDatabase}
                     onExport={triggerJsonExport}

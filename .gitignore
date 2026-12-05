@@ -1,22 +1,122 @@
-# Logs
-logs
+# Dependencies
+**/node_modules/
+.pnp
+.pnp.*
+
+# Build & Package Outputs
+**/dist/
+**/dist-ssr/
+**/out/
+**/release/
+frontend/dist/
+frontend/release/
+*.tsbuildinfo
+
+# Electron & Native Desktop Installers / Executables
+*.exe
+*.msi
+*.dmg
+*.pkg
+*.AppImage
+*.deb
+*.rpm
+*.snap
+*.nupkg
+*.blockmap
+latest*.yml
+builder-debug.yml
+builder-effective-config.yaml
+
+# Win32 / C++ / CMake / MSVC Build Artifacts
+deployments/desktop-win32/build/
+deployments/desktop-win32/out/
+deployments/desktop-win32/x64/
+deployments/desktop-win32/x86/
+deployments/desktop-win32/Debug/
+deployments/desktop-win32/Release/
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.res
+*.aps
+*.pch
+*.user
+.vs/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+
+# Android / Kotlin / Gradle Build Artifacts
+deployments/android-kotlin/.gradle/
+deployments/android-kotlin/**/build/
+deployments/android-kotlin/local.properties
+deployments/android-kotlin/captures/
+deployments/android-kotlin/.cxx/
+deployments/android-kotlin/.externalNativeBuild/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.hprof
+*.keystore
+*.jks
+keystore.properties
+
+# Local Runtime Data, SQLite & Logs
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+notepad_runtime.log
+global.config.json
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
 
-node_modules
-dist
-dist-ssr
+# Environment, Certificates & Secrets
+.env
+.env.*
+!.env.example
 *.local
+*.pem
+*.pfx
+*.p12
+*.crt
+*.key
 
-# Editor directories and files
+# Cloud & Serverless Deployment Caches
+.serverless/
+.aws-sam/
+.vercel/
+.netlify/
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Caches & Coverage
+.vite/
+.cache/
+.eslintcache
+coverage/
+.nyc_output/
+
+# Editor & OS Files
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
+*.iml
 .DS_Store
+Thumbs.db
+Desktop.ini
 *.suo
 *.ntvs*
 *.njsproj

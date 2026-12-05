@@ -12,9 +12,10 @@
 - ⚙️ **Code Auto-Formatters**: Built-in formatters for JSON, Java, React, XML/HTML, CSS, YAML, Properties, and Postgres SQL (keywords uppercase + alignment).
 - 🔄 **VCS Auto-Versioning**: A background worker that automatically takes version snapshots of modified open tabs every 10 minutes to prevent data loss.
 - 💾 **Native SQLite Storage**: Secure local data persistence in SQLite powered by WebAssembly SQL.js, optimized for zero latency and complete privacy.
-- 🛡️ **Diagnostics & Log Terminal**: Real-time stats for database, log files, and browser cache. Easily perform diagnostics checks, clear caches, and review filterable, color-coded system log streams in Settings.
-- 🌍 **Internationalization**: Full UTF-8 encoding support to write in any language (English, Sanskrit, Hindi, Japanese, Arabic, Emoji).
-- 📦 **Standalone Packaging**: Ready to compile into independent installers (.exe, .dmg, .AppImage) via builder scripts.
+- 🛡️ **Application Health Metrics & Dashboard**: Live runtime telemetry (memory, CPU, SQLite query latency, table counts, subsystem checks) in Settings -> Health, plus `/health`, `/ready`, and Prometheus `/metrics` endpoints.
+- 🏠 **Frontend & Backend Welcome Pages**: Quick-start workspace templates in the Frontend Welcome screen and a live HTML service gateway page at `/welcome` on the Backend server.
+- 💎 **Pricing Tiers**: Built-in **Freemium**, **Basic**, **Pro**, and **Max** plan definitions (`tiers.config.json`) and interactive plan switcher in Settings -> Plans.
+- 📦 **Multi-Target Deployments**: Ready for Electron desktop, separate native Win32 C++ executable, Kotlin Android APK, Docker, Kubernetes, Cloud Server, and Serverless (`deployments/`).
 
 ---
 

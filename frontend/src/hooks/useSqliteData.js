@@ -227,6 +227,9 @@ export function useSqliteData() {
         if (ipcRenderer) {
             await ipcRenderer.invoke('purge-db-file');
             window.location.reload();
+        } else {
+            localStorage.removeItem('notepad_web_sqlite_db');
+            window.location.reload();
         }
     };
 
